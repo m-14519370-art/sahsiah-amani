@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Sahsiah • SK ILMU EMAS</title>
+<style>
+:root{--purple:#6546c7;--deep:#392477;--pale:#f2efff;--ink:#25213a;--muted:#77738b;--line:#e8e4f2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f7f6fb;color:var(--ink);font:15px/1.5 Arial,sans-serif}
+header{background:linear-gradient(115deg,#4b329c,#8068df);color:white;padding:22px max(18px,calc((100% - 1180px)/2));}
+.brand{font-weight:800;font-size:21px;letter-spacing:.3px}.sub{opacity:.85;font-size:13px}
+.wrap{max-width:1180px;margin:24px auto;padding:0 18px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:24px;margin:0 0 4px}.muted{color:var(--muted)}.pill{background:#e9e3ff;color:#5136a8;padding:6px 11px;border-radius:30px;font-size:12px;font-weight:700}
+.pill.ok{background:#e3f9ec;color:#1b6e3d}.pill.warn{background:#fff3cd;color:#856404}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #34216b0a}
+.avatar{width:64px;height:64px;border-radius:18px;background:var(--pale);color:var(--purple);display:grid;place-items:center;font-size:25px;font-weight:800;margin-bottom:12px}
+.profile h2{font-size:19px;margin:0}.profile p{margin:3px 0;color:var(--muted);font-size:13px}
+.info{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:13px}.info div{display:flex;justify-content:space-between;margin:7px 0;gap:8px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab,button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+.tab{background:#eeeaf8;color:#5a4b85}.tab.active{background:var(--purple);color:white}
+button.primary{background:var(--purple);color:white}button.secondary{background:#eeeaf8;color:#4e3b88}button.danger{background:#fff0f0;color:#a33131}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat strong{font-size:24px;display:block;color:var(--deep)}.stat span{font-size:12px;color:var(--muted)}
+.stat.highlight{background:var(--pale);border-color:#d8cff7}.stat.highlight strong{color:var(--purple)}
+h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius:12px;padding:24px;text-align:center;color:var(--muted);background:#fcfbff}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #dcd7e9;border-radius:9px;padding:10px;font:inherit;background:white;color:var(--ink)}textarea{min-height:76px;resize:vertical}.field{margin-bottom:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hidden{display:none}.notice{font-size:12px;color:var(--muted);margin-top:12px}.record{padding:12px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.wrap{margin:16px auto}header{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="brand">SISTEM SAHSIAH</div><div class="sub">SK ILMU EMAS · Murid Berdisiplin, Sekolah Gemilang</div></header>
+<div class="wrap">
+ <div class="welcome">
+  <div><h1>Dashboard Sahsiah</h1><div class="muted">Selamat datang ke portal rekod sahsiah murid.</div></div>
+  <span id="syncStatus" class="pill warn">MENYAMBUNG GOOGLE SHEETS...</span>
+ </div>
+ <div class="layout">
+  <aside class="card profile">
+   <div class="avatar">AZ</div><h2>AMANI ZULAIKHA</h2><p>Tahun 5 Kg 1</p>
+   <div class="info">
+    <div><span class="muted">ID Murid</span><b>AZ-0001</b></div>
+    <div><span class="muted">Tahap</span><b id="level">Belum dinilai</b></div>
+    <div><span class="muted">Jumlah rekod</span><b id="count">0</b></div>
+    <div><span class="muted">Jumlah mata</span><b id="sidePoints" style="color:var(--purple)">0 mata</b></div>
+   </div>
+   <p class="notice">Data disimpan secara langsung ke Google Sheets anda.</p>
+  </aside>
+  <main>
+   <nav>
+    <button class="tab active" data-tab="overview">Ringkasan</button>
+    <button class="tab" data-tab="add">Tambah Sahsiah</button>
+    <button class="tab" data-tab="records">Rekod Saya</button>
+   </nav>
+   <section id="overview">
+    <div class="stats">
+     <div class="card stat highlight"><strong id="totalPoints">0</strong><span>Jumlah mata</span></div>
+     <div class="card stat"><strong id="total">0</strong><span>Jumlah rekod</span></div>
+     <div class="card stat"><strong id="positive">0</strong><span>Rekod positif</span></div>
+     <div class="card stat"><strong id="other">0</strong><span>Rekod lain</span></div>
+    </div>
+    <div class="card"><h3>Rekod sahsiah terkini</h3><div id="recent" class="empty">Memuatkan rekod...</div></div>
+   </section>
+   <section id="add" class="hidden">
+    <div class="card">
+     <h3>Tambah rekod sahsiah</h3>
+     <p class="muted" style="font-size:13px">Rekod yang ditambah akan terus disimpan ke Google Sheets dan dipaparkan di telefon mak dan bapa.</p>
+     <form id="entryForm">
+      <div class="formgrid">
+       <div class="field"><label for="date">Tarikh</label><input id="date" type="date" required></div>
+       <div class="field"><label for="category">Kategori</label><select id="category" required><option value="">Pilih kategori</option><option>Disiplin</option><option>Tanggungjawab</option><option>Kerjasama</option><option>Hormat-menghormati</option><option>Kejujuran</option><option>Kepimpinan</option><option>Amalan baik</option><option>Lain-lain</option></select></div>
+       <div class="field"><label for="type">Jenis rekod</label><select id="type" required><option value="">Pilih jenis</option><option value="positif">Amalan baik / positif (+)</option><option value="catatan">Catatan / perhatian (-)</option></select></div>
+       <div class="field"><label for="points">Mata</label><input id="points" type="number" min="0" max="100" value="5" placeholder="Contoh: 5"></div>
+      </div>
+      <div class="field"><label for="description">Catatan</label><textarea id="description" placeholder="Tulis catatan ringkas..." required></textarea></div>
+      <div class="field"><label for="by">Direkod oleh</label><input id="by" placeholder="Contoh: Ibu / Ayah / Cikgu"></div>
+      <div class="actions"><button class="primary" type="submit" id="submitBtn">Simpan rekod</button><button class="secondary" type="reset">Kosongkan borang</button></div>
+     </form>
+    </div>
+   </section>
+   <section id="records" class="hidden">
+    <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3>Semua rekod saya</h3><button class="danger" id="clear">Padam semua rekod</button></div>
+     <div id="recordList" class="empty">Memuatkan rekod...</div>
+    </div>
+   </section>
+  </main>
+ </div>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqr-RioKue_1dzpXeNyLh4JsKF90UyQT_gknoCcs0Ivjjd6yUFfejqcXML3nHd7UANjw/exec";
+
+const $=id=>document.getElementById(id);
+let entries = [];
+
+function setStatus(text, ok){
+ const el = $('syncStatus');
+ el.textContent = text;
+ el.className = 'pill ' + (ok ? 'ok' : 'warn');
+}
+
+async function loadSheets(){
+ try {
+  const res = await fetch(SCRIPT_URL);
+  const data = await res.json();
+  entries = Array.isArray(data) ? data : [];
+  setStatus("GOOGLE SHEETS AKTIF · SYNC", true);
+  render();
+ } catch (err) {
+  setStatus("RALAT SAMBUNGAN", false);
+ }
+}
+
+function show(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['overview','add','records'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function getLevel(pts, count){
+ if(!count) return 'Belum dinilai';
+ if(pts>=100) return 'Terpuji';
+ if(pts>=50) return 'Sangat Baik';
+ if(pts>=20) return 'Baik';
+ return 'Memuaskan';
+}
+
+function render(){
+ const totalPts = entries.reduce((sum, e) => {
+  const val = Number(e.points) || 0;
+  return e.type === 'positif' ? sum + val : sum - val;
+ }, 0);
+
+ $('count').textContent=entries.length;
+ $('total').textContent=entries.length;
+ $('totalPoints').textContent=totalPts;
+ $('sidePoints').textContent=totalPts + ' mata';
+ $('positive').textContent=entries.filter(e=>e.type==='positif').length;
+ $('other').textContent=entries.filter(e=>e.type!=='positif').length;
+ $('level').textContent=getLevel(totalPts, entries.length);
+
+ const item=e=>{
+  const sign = e.type==='positif' ? '+' : '-';
+  const ptsText = e.points!=='' ? `Mata: ${sign}${esc(e.points)} · ` : '';
+  return `<div class="record"><b>${esc(e.category)}</b> · ${esc(e.date)} <span class="pill">${e.type==='positif'?'Positif':'Catatan'}</span><div>${esc(e.description)}</div><small class="muted">${ptsText}${e.by?'Direkod oleh: '+esc(e.by):''}</small></div>`;
+ };
+
+ $('recent').innerHTML=entries.length?entries.slice(-3).reverse().map(item).join(''):'<div class="empty">Belum ada rekod sahsiah. Tambah rekod pertama apabila bersedia.</div>';
+ $('recordList').innerHTML=entries.length?entries.slice().reverse().map(e=>item(e)+`<button class="danger" onclick="removeEntry('${e.id}')">Padam rekod</button>`).join(''):'<div class="empty">Belum ada rekod.</div>';
+}
+
+async function sendAction(payload){
+ await fetch(SCRIPT_URL, {
+  method: 'POST',
+  body: JSON.stringify(payload)
+ });
+ await loadSheets();
+}
+
+async function removeEntry(id){
+ if(!confirm('Padam rekod ini?')) return;
+ await sendAction({ action: 'delete', id: id });
+}
+window.removeEntry=removeEntry;
+
+$('entryForm').addEventListener('submit', async e => {
+ e.preventDefault();
+ const btn = $('submitBtn');
+ btn.disabled = true;
+ btn.textContent = "Menyimpan...";
+ await sendAction({
+  action: 'add',
+  id: Date.now().toString(),
+  date: $('date').value,
+  category: $('category').value,
+  type: $('type').value,
+  points: $('points').value,
+  description: $('description').value,
+  by: $('by').value
+ });
+ e.target.reset();
+ $('date').value = new Date().toISOString().slice(0,10);
+ btn.disabled = false;
+ btn.textContent = "Simpan rekod";
+ show('records');
+});
+
+$('clear').addEventListener('click', async () => {
+ if(confirm('Padam SEMUA rekod dari Google Sheets? Tindakan ini akan memadam rekod di semua telefon.')){
+  await sendAction({ action: 'clear' });
+ }
+});
+
+$('date').value=new Date().toISOString().slice(0,10);
+loadSheets();
+setInterval(loadSheets, 10000);
+</script>
+</body></html>
