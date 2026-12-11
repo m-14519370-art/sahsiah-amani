@@ -30,6 +30,12 @@ h1{font-size:24px;margin:0 0 4px}.muted{color:var(--muted)}.pill{background:#e9e
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab,button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
 .tab{background:#eeeaf8;color:#5a4b85}.tab.active{background:var(--purple);color:white}
 button.primary{background:var(--purple);color:white}button.secondary{background:#eeeaf8;color:#4e3b88}button.danger{background:#fff0f0;color:#a33131}
+.btn-trash{background:transparent;color:#9e99b3;padding:6px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;transition:all .15s ease;flex-shrink:0}
+.btn-trash:hover,.btn-trash:active{background:#fff0f0;color:#c93b3b}
+.btn-trash-all{background:#f7f5fc;color:#77738b;padding:7px 11px;font-size:12px;display:inline-flex;align-items:center;gap:5px;border-radius:9px}
+.btn-trash-all:hover{background:#fff0f0;color:#c93b3b}
+.record-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.record-row:last-child{border:0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat strong{font-size:24px;display:block;color:var(--deep)}.stat span{font-size:12px;color:var(--muted)}
 .stat.highlight{background:var(--pale);border-color:#d8cff7}.stat.highlight strong{color:var(--purple)}
 h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius:12px;padding:24px;text-align:center;color:var(--muted);background:#fcfbff}
@@ -106,7 +112,14 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
     </div>
    </section>
    <section id="records" class="hidden">
-    <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3>Semua rekod saya</h3><button class="danger" id="clear">Padam semua rekod</button></div>
+    <div class="card">
+     <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px">
+      <h3 style="margin:0">Semua rekod saya</h3>
+      <button class="btn-trash-all" id="clear" title="Padam semua rekod">
+       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+       Padam semua
+      </button>
+     </div>
      <div id="recordList" class="empty">Memuatkan rekod...</div>
     </div>
    </section>
@@ -204,6 +217,8 @@ function getLevel(pts, count){
  return 'Memuaskan';
 }
 
+const trashSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`;
+
 function render(){
  const totalPts = entries.reduce((sum, e) => {
   const val = Number(e.points) || 0;
@@ -218,15 +233,15 @@ function render(){
  $('other').textContent=entries.filter(e=>e.type!=='positif').length;
  $('level').textContent=getLevel(totalPts, entries.length);
 
- const item=e=>{
+ const itemBody=e=>{
   const sign = e.type==='positif' ? '+' : '-';
   const ptsText = e.points!=='' ? `Mata: ${sign}${esc(e.points)} · ` : '';
   const tarikhCantik = formatTarikhMY(e.date);
-  return `<div class="record"><b>${esc(e.category)}</b> · ${tarikhCantik} <span class="pill">${e.type==='positif'?'Positif':'Catatan'}</span><div>${esc(e.description)}</div><small class="muted">${ptsText}${e.by?'Direkod oleh: '+esc(e.by):''}</small></div>`;
+  return `<div><b>${esc(e.category)}</b> · ${tarikhCantik} <span class="pill">${e.type==='positif'?'Positif':'Catatan'}</span><div>${esc(e.description)}</div><small class="muted">${ptsText}${e.by?'Direkod oleh: '+esc(e.by):''}</small></div>`;
  };
 
- $('recent').innerHTML=entries.length?entries.slice(-3).reverse().map(item).join(''):'<div class="empty">Belum ada rekod sahsiah. Tambah rekod pertama apabila bersedia.</div>';
- $('recordList').innerHTML=entries.length?entries.slice().reverse().map(e=>item(e)+`<button class="danger" onclick="removeEntry('${e.id}')">Padam rekod</button>`).join(''):'<div class="empty">Belum ada rekod.</div>';
+ $('recent').innerHTML=entries.length?entries.slice(-3).reverse().map(e=>`<div class="record">${itemBody(e)}</div>`).join(''):'<div class="empty">Belum ada rekod sahsiah. Tambah rekod pertama apabila bersedia.</div>';
+ $('recordList').innerHTML=entries.length?entries.slice().reverse().map(e=>`<div class="record-row">${itemBody(e)}<button class="btn-trash" title="Padam rekod ini" aria-label="Padam rekod" onclick="removeEntry('${e.id}')">${trashSvg}</button></div>`).join(''):'<div class="empty">Belum ada rekod.</div>';
 }
 
 async function sendAction(payload){
