@@ -38,6 +38,9 @@ button.primary{background:var(--purple);color:white}button.secondary{background:
 .record-row:last-child{border:0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat strong{font-size:24px;display:block;color:var(--deep)}.stat span{font-size:12px;color:var(--muted)}
 .stat.highlight{background:var(--pale);border-color:#d8cff7}.stat.highlight strong{color:var(--purple)}
+.filter-bar{margin:12px 0 14px;padding:12px;background:#faf9fe;border:1px solid var(--line);border-radius:12px}
+.filter-bar select{padding:9px 10px;font-size:13px;border-radius:8px}
+.filter-summary{font-size:12px;color:var(--purple);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
 h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius:12px;padding:24px;text-align:center;color:var(--muted);background:#fcfbff}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #dcd7e9;border-radius:9px;padding:10px;font:inherit;background:white;color:var(--ink)}textarea{min-height:76px;resize:vertical}.field{margin-bottom:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .hidden{display:none}.notice{font-size:12px;color:var(--muted);margin-top:12px}.record{padding:12px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}
@@ -57,8 +60,9 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
    <div class="info">
     <div><span class="muted">ID Murid</span><b>AZ-0001</b></div>
     <div><span class="muted">Tahap</span><b id="level">Belum dinilai</b></div>
-    <div><span class="muted">Jumlah rekod</span><b id="count">0</b></div>
-    <div><span class="muted">Jumlah mata</span><b id="sidePoints" style="color:var(--purple)">0 mata</b></div>
+    <div><span class="muted">Rekod bulan ini</span><b id="sideMonthCount">0</b></div>
+    <div><span class="muted">Mata bulan ini</span><b id="sideMonthPoints" style="color:var(--purple)">0 mata</b></div>
+    <div><span class="muted">Jumlah keseluruhan</span><b id="sidePoints">0 mata</b></div>
    </div>
    <p class="notice">Data disimpan secara langsung ke Google Sheets anda.</p>
   </aside>
@@ -70,10 +74,10 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
    </nav>
    <section id="overview">
     <div class="stats">
-     <div class="card stat highlight"><strong id="totalPoints">0</strong><span>Jumlah mata</span></div>
-     <div class="card stat"><strong id="total">0</strong><span>Jumlah rekod</span></div>
+     <div class="card stat highlight"><strong id="monthPoints">0</strong><span id="monthPointsLabel">Mata bulan ini</span></div>
+     <div class="card stat"><strong id="monthCount">0</strong><span id="monthCountLabel">Rekod bulan ini</span></div>
+     <div class="card stat"><strong id="totalPoints">0</strong><span>Jumlah semua mata</span></div>
      <div class="card stat"><strong id="positive">0</strong><span>Rekod positif</span></div>
-     <div class="card stat"><strong id="other">0</strong><span>Rekod lain</span></div>
     </div>
     <div class="card"><h3>Rekod sahsiah terkini</h3><div id="recent" class="empty">Memuatkan rekod...</div></div>
    </section>
@@ -113,13 +117,18 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
    </section>
    <section id="records" class="hidden">
     <div class="card">
-     <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px">
-      <h3 style="margin:0">Semua rekod saya</h3>
+     <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+      <h3 style="margin:0">Rekod saya</h3>
       <button class="btn-trash-all" id="clear" title="Padam semua rekod">
        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
        Padam semua
       </button>
      </div>
+     <div class="filter-bar">
+      <label for="filterMonth" style="font-size:12px;margin-bottom:4px">Tapis Bulan</label>
+      <select id="filterMonth"></select>
+     </div>
+     <div id="filterSummary" class="filter-summary"></div>
      <div id="recordList" class="empty">Memuatkan rekod...</div>
     </div>
    </section>
@@ -175,6 +184,26 @@ function setStatus(text, ok){
  el.className = 'pill ' + (ok ? 'ok' : 'warn');
 }
 
+// Dapatkan kunci bulan YYYY-MM ikut zon masa Malaysia (Asia/Kuala_Lumpur)
+function getMonthKeyMY(rawDate){
+ if(!rawDate) return '';
+ const d = new Date(rawDate);
+ if(isNaN(d.getTime())) return '';
+ return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).slice(0, 7);
+}
+
+// Format nama bulan Bahasa Melayu (contoh: Disember 2026)
+function formatMonthLabelMY(ym){
+ if(!ym) return '';
+ const [y, m] = ym.split('-');
+ const d = new Date(Date.UTC(Number(y), Number(m) - 1, 15));
+ return new Intl.DateTimeFormat('ms-MY', {
+  timeZone: 'Asia/Kuala_Lumpur',
+  month: 'long',
+  year: 'numeric'
+ }).format(d);
+}
+
 // Format tarikh kepada zon masa Malaysia (Asia/Kuala_Lumpur) dalam Bahasa Melayu
 function formatTarikhMY(rawDate){
  if(!rawDate) return '';
@@ -193,12 +222,44 @@ function todayMY(){
  return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kuala_Lumpur' });
 }
 
+function currentMonthMY(){
+ return todayMY().slice(0, 7);
+}
+
+function populateMonthDropdown(){
+ const curYm = currentMonthMY();
+ const curLabel = formatMonthLabelMY(curYm);
+ const monthsSet = new Set([curYm]);
+ entries.forEach(e => {
+  const ym = getMonthKeyMY(e.date);
+  if(ym) monthsSet.add(ym);
+ });
+ const sortedMonths = Array.from(monthsSet).sort().reverse();
+ const sel = $('filterMonth');
+ const prevVal = sel.value || 'THIS_MONTH';
+
+ let opts = `<option value="THIS_MONTH">Bulan ini (${curLabel})</option>`;
+ opts += `<option value="ALL">Semua bulan</option>`;
+ sortedMonths.forEach(ym => {
+  if(ym !== curYm){
+   opts += `<option value="${ym}">${formatMonthLabelMY(ym)}</option>`;
+  }
+ });
+ sel.innerHTML = opts;
+ if([...sel.options].some(o => o.value === prevVal)){
+  sel.value = prevVal;
+ } else {
+  sel.value = 'THIS_MONTH';
+ }
+}
+
 async function loadSheets(){
  try {
   const res = await fetch(SCRIPT_URL);
   const data = await res.json();
   entries = Array.isArray(data) ? data : [];
   setStatus("GOOGLE SHEETS AKTIF · SYNC", true);
+  populateMonthDropdown();
   render();
  } catch (err) {
   setStatus("RALAT SAMBUNGAN", false);
@@ -217,21 +278,32 @@ function getLevel(pts, count){
  return 'Memuaskan';
 }
 
-const trashSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`;
-
-function render(){
- const totalPts = entries.reduce((sum, e) => {
+function calcPoints(list){
+ return list.reduce((sum, e) => {
   const val = Number(e.points) || 0;
   return e.type === 'positif' ? sum + val : sum - val;
  }, 0);
+}
 
- $('count').textContent=entries.length;
- $('total').textContent=entries.length;
- $('totalPoints').textContent=totalPts;
- $('sidePoints').textContent=totalPts + ' mata';
- $('positive').textContent=entries.filter(e=>e.type==='positif').length;
- $('other').textContent=entries.filter(e=>e.type!=='positif').length;
- $('level').textContent=getLevel(totalPts, entries.length);
+const trashSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`;
+
+function render(){
+ const curYm = currentMonthMY();
+ const curMonthEntries = entries.filter(e => getMonthKeyMY(e.date) === curYm);
+ const monthPts = calcPoints(curMonthEntries);
+ const totalPts = calcPoints(entries);
+
+ $('sideMonthCount').textContent = curMonthEntries.length;
+ $('sideMonthPoints').textContent = monthPts + ' mata';
+ $('sidePoints').textContent = totalPts + ' mata';
+ $('level').textContent = getLevel(totalPts, entries.length);
+
+ $('monthPoints').textContent = monthPts;
+ $('monthPointsLabel').textContent = 'Mata bulan ini (' + formatMonthLabelMY(curYm).split(' ')[0] + ')';
+ $('monthCount').textContent = curMonthEntries.length;
+ $('monthCountLabel').textContent = 'Rekod bulan ini';
+ $('totalPoints').textContent = totalPts;
+ $('positive').textContent = entries.filter(e=>e.type==='positif').length;
 
  const itemBody=e=>{
   const sign = e.type==='positif' ? '+' : '-';
@@ -241,8 +313,20 @@ function render(){
  };
 
  $('recent').innerHTML=entries.length?entries.slice(-3).reverse().map(e=>`<div class="record">${itemBody(e)}</div>`).join(''):'<div class="empty">Belum ada rekod sahsiah. Tambah rekod pertama apabila bersedia.</div>';
- $('recordList').innerHTML=entries.length?entries.slice().reverse().map(e=>`<div class="record-row">${itemBody(e)}<button class="btn-trash" title="Padam rekod ini" aria-label="Padam rekod" onclick="removeEntry('${e.id}')">${trashSvg}</button></div>`).join(''):'<div class="empty">Belum ada rekod.</div>';
+
+ // Penapis rekod mengikut bulan sahaja
+ const fMonth = $('filterMonth').value || 'THIS_MONTH';
+ const targetYm = fMonth === 'THIS_MONTH' ? curYm : fMonth;
+
+ const filtered = entries.filter(e => targetYm === 'ALL' ? true : getMonthKeyMY(e.date) === targetYm);
+
+ const filteredPts = calcPoints(filtered);
+ $('filterSummary').innerHTML = `<span>Menunjukkan ${filtered.length} rekod</span><span>Jumlah bulan pilihan: ${filteredPts} mata</span>`;
+
+ $('recordList').innerHTML=filtered.length?filtered.slice().reverse().map(e=>`<div class="record-row">${itemBody(e)}<button class="btn-trash" title="Padam rekod ini" aria-label="Padam rekod" onclick="removeEntry('${e.id}')">${trashSvg}</button></div>`).join(''):'<div class="empty">Tiada rekod ditemui untuk bulan pilihan ini.</div>';
 }
+
+$('filterMonth').addEventListener('change', render);
 
 async function sendAction(payload){
  await fetch(SCRIPT_URL, {
@@ -287,6 +371,7 @@ $('clear').addEventListener('click', async () => {
 });
 
 $('date').value = todayMY();
+populateMonthDropdown();
 loadSheets();
 setInterval(loadSheets, 10000);
 </script>
