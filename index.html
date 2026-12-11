@@ -62,7 +62,8 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
     <div><span class="muted">Tahap</span><b id="level">Belum dinilai</b></div>
     <div><span class="muted">Rekod bulan ini</span><b id="sideMonthCount">0</b></div>
     <div><span class="muted">Mata bulan ini</span><b id="sideMonthPoints" style="color:var(--purple)">0 mata</b></div>
-    <div><span class="muted">Jumlah keseluruhan</span><b id="sidePoints">0 mata</b></div>
+    <div><span class="muted">Jumlah rekod</span><b id="count">0</b></div>
+    <div><span class="muted">Jumlah mata</span><b id="sidePoints" style="color:var(--purple)">0 mata</b></div>
    </div>
    <p class="notice">Data disimpan secara langsung ke Google Sheets anda.</p>
   </aside>
@@ -76,8 +77,8 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
     <div class="stats">
      <div class="card stat highlight"><strong id="monthPoints">0</strong><span id="monthPointsLabel">Mata bulan ini</span></div>
      <div class="card stat"><strong id="monthCount">0</strong><span id="monthCountLabel">Rekod bulan ini</span></div>
-     <div class="card stat"><strong id="totalPoints">0</strong><span>Jumlah semua mata</span></div>
-     <div class="card stat"><strong id="positive">0</strong><span>Rekod positif</span></div>
+     <div class="card stat"><strong id="totalPoints">0</strong><span>Jumlah mata</span></div>
+     <div class="card stat"><strong id="total">0</strong><span>Jumlah rekod</span></div>
     </div>
     <div class="card"><h3>Rekod sahsiah terkini</h3><div id="recent" class="empty">Memuatkan rekod...</div></div>
    </section>
@@ -295,6 +296,7 @@ function render(){
 
  $('sideMonthCount').textContent = curMonthEntries.length;
  $('sideMonthPoints').textContent = monthPts + ' mata';
+ $('count').textContent = entries.length;
  $('sidePoints').textContent = totalPts + ' mata';
  $('level').textContent = getLevel(totalPts, entries.length);
 
@@ -303,7 +305,7 @@ function render(){
  $('monthCount').textContent = curMonthEntries.length;
  $('monthCountLabel').textContent = 'Rekod bulan ini';
  $('totalPoints').textContent = totalPts;
- $('positive').textContent = entries.filter(e=>e.type==='positif').length;
+ $('total').textContent = entries.length;
 
  const itemBody=e=>{
   const sign = e.type==='positif' ? '+' : '-';
