@@ -125,7 +125,7 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
        <div class="field"><label for="type">Jenis rekod</label><select id="type" required><option value="">Pilih jenis</option><option value="positif">Amalan baik / positif (+)</option><option value="catatan">Catatan / perhatian (-)</option></select></div>
       </div>
       <div class="formgrid">
-       <div class="field"><label for="points">Mata <span class="muted" style="font-weight:400">(Kosongkan = automatik)</span></label><input id="points" type="number" min="0" max="100" placeholder="Auto / taip jika mahu ubah"></div>
+       <div class="field"><label for="points">Mata</label><input id="points" type="number" min="0" max="100" placeholder="Pilih kategori atau taip mata" required></div>
        <div class="field"><label for="by">Direkod oleh</label><input id="by" placeholder="Contoh: Ibu / Ayah / Cikgu"></div>
       </div>
       <div class="field"><label for="description">Catatan</label><textarea id="description" placeholder="Tulis catatan ringkas..." required></textarea></div>
@@ -207,7 +207,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqr-RioKue_1dzpXeNy
 const $=id=>document.getElementById(id);
 let entries = [];
 
-// Mata automatik tersembunyi mengikut kategori (kejutan bila simpan)
+// Mata automatik mengikut kategori
 const CATEGORY_POINTS = {
  "Letak barang": 3,
  "Amalan baik": 3,
@@ -234,9 +234,22 @@ function getAutoPoints(cat, type){
  return base;
 }
 
-$('category').addEventListener('change', () => {
- if($('category').value && !$('type').value){
+function fillPointsFromCategory(){
+ const cat = $('category').value;
+ if(!cat){
+  $('points').value = '';
+  return;
+ }
+ if(!$('type').value){
   $('type').value = 'positif';
+ }
+ $('points').value = getAutoPoints(cat, $('type').value);
+}
+
+$('category').addEventListener('change', fillPointsFromCategory);
+$('type').addEventListener('change', () => {
+ if($('category').value){
+  $('points').value = getAutoPoints($('category').value, $('type').value);
  }
 });
 
