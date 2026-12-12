@@ -110,6 +110,7 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
         <option value="Amalan baik">Amalan baik</option>
         <option value="Kemas bilik">Kemas bilik</option>
         <option value="Hormat adik beradik">Hormat adik beradik</option>
+        <option value="Percakapan">Percakapan</option>
         <option value="Kerjasama">Kerjasama</option>
         <option value="Disiplin">Disiplin</option>
         <option value="Kemas hall">Kemas hall</option>
@@ -125,7 +126,7 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
        <div class="field"><label for="points">Mata</label><input id="points" type="number" min="0" max="100" placeholder="Pilih kategori atau taip mata" required></div>
        <div class="field"><label for="by">Direkod oleh</label><input id="by" placeholder="Contoh: Ibu / Ayah / Cikgu"></div>
       </div>
-      <div class="field"><label for="description">Catatan</label><textarea id="description" placeholder="Tulis catatan ringkas..." required></textarea></div>
+      <div class="field"><label for="description">Catatan <span class="muted" style="font-weight:400">(Pilihan)</span></label><textarea id="description" placeholder="Tulis catatan ringkas (boleh dikosongkan)..."></textarea></div>
       <div class="actions"><button class="primary" type="submit" id="submitBtn">Simpan rekod</button><button class="secondary" type="button" id="resetBtn">Kosongkan borang</button></div>
      </form>
     </div>
@@ -210,6 +211,7 @@ const CATEGORY_POINTS = {
  "Amalan baik": 3,
  "Kemas bilik": 5,
  "Hormat adik beradik": 5,
+ "Percakapan": 5,
  "Kerjasama": 5,
  "Disiplin": 5,
  "Lain-lain": 5,
@@ -316,11 +318,11 @@ function formatMasaMY(hhmm){
 // Ekstrak masa yang disimpan dalam catatan tanpa perlu ubah Google Apps Script
 function splitDescAndTime(rawDesc){
  const str = String(rawDesc || '');
- const match = str.match(/^(.*?)(?:\s*\[⏰\s*(\d{1,2}:\d{2})\])$/);
+ const match = str.match(/^(.*?)\s*\[⏰\s*(\d{1,2}:\d{2})\]$/);
  if(match){
-  return { text: match[1], timeStr: formatMasaMY(match[2]) };
+  return { text: match[1].trim(), timeStr: formatMasaMY(match[2]) };
  }
- return { text: str, timeStr: '' };
+ return { text: str.trim(), timeStr: '' };
 }
 
 function currentMonthMY(){
@@ -453,7 +455,8 @@ function render(){
   const tarikhCantik = formatTarikhMY(e.date);
   const { text, timeStr } = splitDescAndTime(e.description);
   const masaBadge = timeStr ? ` · ${esc(timeStr)}` : '';
-  return `<div><b>${esc(e.category)}</b> · ${tarikhCantik}${masaBadge} <span class="pill">${e.type==='positif'?'Positif':'Catatan'}</span><div>${esc(text)}</div><small class="muted">${ptsText}${e.by?'Direkod oleh: '+esc(e.by):''}</small></div>`;
+  const descHtml = text ? `<div>${esc(text)}</div>` : '';
+  return `<div><b>${esc(e.category)}</b> · ${tarikhCantik}${masaBadge} <span class="pill">${e.type==='positif'?'Positif':'Catatan'}</span>${descHtml}<small class="muted">${ptsText}${e.by?'Direkod oleh: '+esc(e.by):''}</small></div>`;
  };
 
  $('recent').innerHTML=entries.length?entries.slice(-3).reverse().map(e=>`<div class="record">${itemBody(e)}</div>`).join(''):'<div class="empty">Belum ada rekod sahsiah. Tambah rekod pertama apabila bersedia.</div>';
@@ -497,7 +500,7 @@ $('entryForm').addEventListener('submit', async e => {
  const finalPts = rawPts !== '' ? Number(rawPts) : getAutoPoints(catVal, typeVal);
  const timeVal = $('time').value || nowTimeMY();
  const cleanDesc = $('description').value.trim();
- const descWithTime = `${cleanDesc} [⏰ ${timeVal}]`;
+ const descWithTime = cleanDesc ? `${cleanDesc} [⏰ ${timeVal}]` : `[⏰ ${timeVal}]`;
  await sendAction({
   action: 'add',
   id: Date.now().toString(),
