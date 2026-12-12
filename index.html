@@ -43,6 +43,7 @@ button.primary{background:var(--purple);color:white}button.secondary{background:
 .filter-summary{font-size:12px;color:var(--purple);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
 h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius:12px;padding:24px;text-align:center;color:var(--muted);background:#fcfbff}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #dcd7e9;border-radius:9px;padding:10px;font:inherit;background:white;color:var(--ink)}textarea{min-height:76px;resize:vertical}.field{margin-bottom:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.auto-hint{font-size:11.5px;color:var(--purple);margin-top:4px;font-weight:700}
 .hidden{display:none}.notice{font-size:12px;color:var(--muted);margin-top:12px}.record{padding:12px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.wrap{margin:16px auto}header{padding:18px}}
 </style>
@@ -85,33 +86,37 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
    <section id="add" class="hidden">
     <div class="card">
      <h3>Tambah rekod sahsiah</h3>
-     <p class="muted" style="font-size:13px">Rekod yang ditambah akan terus disimpan ke Google Sheets dan dipaparkan di telefon mak dan bapa.</p>
+     <p class="muted" style="font-size:13px">Pilih kategori dan mata akan diisi secara automatik mengikut tahap kerja.</p>
      <form id="entryForm">
       <div class="formgrid">
        <div class="field"><label for="date">Tarikh</label><input id="date" type="date" required></div>
        <div class="field"><label for="time">Masa</label><input id="time" type="time" required></div>
        <div class="field"><label for="category">Kategori</label><select id="category" required>
         <option value="">Pilih kategori</option>
-        <option>Disiplin</option>
-        <option>Tanggungjawab</option>
-        <option>Kerjasama</option>
-        <option>Hormat-menghormati</option>
-        <option>Kejujuran</option>
-        <option>Kepimpinan</option>
-        <option>Amalan baik</option>
-        <option>Kemas bilik</option>
-        <option>Kemas hall</option>
-        <option>Letak barang</option>
-        <option>Hormat adik beradik</option>
-        <option>Bekerjasama</option>
-        <option>Belajar</option>
-        <option>Buat sendiri</option>
-        <option>Lain-lain</option>
+        <option value="Letak barang">Letak barang (+3 mata · Ringan)</option>
+        <option value="Amalan baik">Amalan baik (+3 mata · Ringan)</option>
+        <option value="Hormat-menghormati">Hormat-menghormati (+3 mata · Ringan)</option>
+        <option value="Kemas bilik">Kemas bilik (+5 mata · Sederhana)</option>
+        <option value="Hormat adik beradik">Hormat adik beradik (+5 mata · Sederhana)</option>
+        <option value="Bekerjasama">Bekerjasama (+5 mata · Sederhana)</option>
+        <option value="Kerjasama">Kerjasama (+5 mata · Sederhana)</option>
+        <option value="Disiplin">Disiplin (+5 mata · Sederhana)</option>
+        <option value="Tanggungjawab">Tanggungjawab (+5 mata · Sederhana)</option>
+        <option value="Kemas hall">Kemas hall (+8 mata · Usaha Tinggi)</option>
+        <option value="Buat sendiri">Buat sendiri (+8 mata · Usaha Tinggi)</option>
+        <option value="Belajar">Belajar (+10 mata · Hebat)</option>
+        <option value="Kejujuran">Kejujuran (+10 mata · Hebat)</option>
+        <option value="Kepimpinan">Kepimpinan (+10 mata · Hebat)</option>
+        <option value="Lain-lain">Lain-lain (+5 mata)</option>
        </select></div>
        <div class="field"><label for="type">Jenis rekod</label><select id="type" required><option value="">Pilih jenis</option><option value="positif">Amalan baik / positif (+)</option><option value="catatan">Catatan / perhatian (-)</option></select></div>
       </div>
       <div class="formgrid">
-       <div class="field"><label for="points">Mata</label><input id="points" type="number" min="0" max="100" value="5" placeholder="Contoh: 5"></div>
+       <div class="field">
+        <label for="points">Mata (Automatik)</label>
+        <input id="points" type="number" min="0" max="100" value="5" placeholder="Contoh: 5">
+        <div id="autoPointsHint" class="auto-hint">Pilih kategori untuk tetapan mata automatik</div>
+       </div>
        <div class="field"><label for="by">Direkod oleh</label><input id="by" placeholder="Contoh: Ibu / Ayah / Cikgu"></div>
       </div>
       <div class="field"><label for="description">Catatan</label><textarea id="description" placeholder="Tulis catatan ringkas..." required></textarea></div>
@@ -182,6 +187,55 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqr-RioKue_1dzpXeNy
 const $=id=>document.getElementById(id);
 let entries = [];
 
+// Peta mata automatik mengikut kategori & tahap kehebatan kerja
+const CATEGORY_POINTS = {
+ "Letak barang": { pts: 3, level: "Kerja Ringan / Harian" },
+ "Amalan baik": { pts: 3, level: "Kerja Ringan / Harian" },
+ "Hormat-menghormati": { pts: 3, level: "Kerja Ringan / Harian" },
+ "Kemas bilik": { pts: 5, level: "Kerja Sederhana" },
+ "Hormat adik beradik": { pts: 5, level: "Kerja Sederhana" },
+ "Bekerjasama": { pts: 5, level: "Kerja Sederhana" },
+ "Kerjasama": { pts: 5, level: "Kerja Sederhana" },
+ "Disiplin": { pts: 5, level: "Kerja Sederhana" },
+ "Tanggungjawab": { pts: 5, level: "Kerja Sederhana" },
+ "Lain-lain": { pts: 5, level: "Kerja Sederhana" },
+ "Kemas hall": { pts: 8, level: "Kerja Berat / Usaha Tinggi" },
+ "Buat sendiri": { pts: 8, level: "Kerja Berat / Usaha Tinggi" },
+ "Belajar": { pts: 10, level: "Usaha Hebat" },
+ "Kejujuran": { pts: 10, level: "Usaha Hebat" },
+ "Kepimpinan": { pts: 10, level: "Usaha Hebat" }
+};
+
+function applyAutoPoints(){
+ const cat = $('category').value;
+ const typeEl = $('type');
+ const ptsEl = $('points');
+ const hintEl = $('autoPointsHint');
+
+ if(!cat){
+  hintEl.textContent = "Pilih kategori untuk tetapan mata automatik";
+  return;
+ }
+
+ // Jika jenis rekod belum dipilih, tetapkan secara automatik kepada Amalan baik / positif (+)
+ if(!typeEl.value){
+  typeEl.value = 'positif';
+ }
+
+ const info = CATEGORY_POINTS[cat] || { pts: 5, level: "Kerja Sederhana" };
+ if(typeEl.value === 'catatan'){
+  const deduct = info.pts >= 8 ? 5 : 3;
+  ptsEl.value = deduct;
+  hintEl.textContent = `Auto (-${deduct} mata) · Catatan / perhatian`;
+ } else {
+  ptsEl.value = info.pts;
+  hintEl.textContent = `Auto (+${info.pts} mata) · ${info.level}`;
+ }
+}
+
+$('category').addEventListener('change', applyAutoPoints);
+$('type').addEventListener('change', applyAutoPoints);
+
 function setStatus(text, ok){
  const el = $('syncStatus');
  el.textContent = text;
@@ -203,7 +257,7 @@ function nowTimeMY(){
  });
 }
 
-// Format masa 24-jam (HH:MM) kepada format mudah baca Bahasa Melayu (contoh: 8:30 malam / 12:56 tengah hari)
+// Format masa 24-jam (HH:MM) kepada format mudah baca Bahasa Melayu
 function formatMasaMY(hhmm){
  if(!hhmm || !/^\d{1,2}:\d{2}$/.test(hhmm)) return '';
  const [hStr, mStr] = hhmm.split(':');
@@ -411,6 +465,7 @@ $('entryForm').addEventListener('submit', async e => {
  e.target.reset();
  $('date').value = todayMY();
  $('time').value = nowTimeMY();
+ $('autoPointsHint').textContent = "Pilih kategori untuk tetapan mata automatik";
  btn.disabled = false;
  btn.textContent = "Simpan rekod";
  show('records');
@@ -420,6 +475,7 @@ $('resetBtn').addEventListener('click', () => {
  $('entryForm').reset();
  $('date').value = todayMY();
  $('time').value = nowTimeMY();
+ $('autoPointsHint').textContent = "Pilih kategori untuk tetapan mata automatik";
 });
 
 $('clear').addEventListener('click', async () => {
