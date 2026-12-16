@@ -85,11 +85,6 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
 .cat-quota-badge.full{background:#e7e0ff;color:var(--deep)}
 .cat-desc{font-size:12px;color:#6e6a80;line-height:1.38;margin:0}
 
-/* Butang + Tambah catatan (Pilihan), Bonus 5pt (Tema Purple) */
-.bonus-note-toggle{width:100%;border:1.5px dashed #c4b5f5;background:#faf8ff;color:var(--purple);border-radius:14px;padding:11px 14px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:all .15s ease;margin-top:6px}
-.bonus-note-toggle:hover{background:var(--pale);border-color:var(--purple)}
-.bonus-note-hint{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 12px}
-.bonus-note-box{background:#faf8ff;border:1.5px solid var(--pale-border);border-radius:14px;padding:12px;margin:8px 0 12px}
 .btn-hantar-purple{width:100%;padding:13px 16px;font-size:15px;font-weight:800;border-radius:14px;background:linear-gradient(115deg,#4b329c,#7456d6);color:#fff;border:0;cursor:pointer;box-shadow:0 6px 16px rgba(101,70,199,.25);transition:all .15s ease}
 .btn-hantar-purple:hover{background:linear-gradient(115deg,#3e2885,#6546c7)}
 .btn-hantar-purple:disabled{opacity:.65;cursor:not-allowed}
@@ -193,13 +188,11 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
 
       <div class="field"><label for="by">Direkod oleh</label><input id="by" placeholder="Contoh: Ibu / Ayah / Cikgu"></div>
 
-      <!-- Bahagian Tambah Catatan (Pilihan), Bonus 5pt -->
-      <button type="button" id="toggleNoteBtn" class="bonus-note-toggle">+ Tambah catatan (Pilihan), Bonus 5pt</button>
-      <div id="noteWrap" class="bonus-note-box hidden">
-       <label for="description" style="color:var(--purple)">Catatan (Pilihan · +5 mata bonus jika diisi)</label>
-       <textarea id="description" placeholder="Tulis catatan ringkas aktiviti anak untuk dapat +5 mata bonus..."></textarea>
+      <!-- Kotak Catatan kekal terpapar seperti asal dan bersifat pilihan -->
+      <div class="field">
+       <label for="description">Catatan <span class="muted" style="font-weight:400">(Pilihan · +5 mata bonus jika diisi)</span></label>
+       <textarea id="description" placeholder="Contoh: Kemas katil dan susun buku sekolah (Pilihan)"></textarea>
       </div>
-      <div class="bonus-note-hint">Tanpa catatan pun tetap dapat mata penuh aktiviti. Catatan hanya untuk bonus.</div>
 
       <div class="actions" style="flex-direction:column">
        <button class="btn-hantar-purple" type="submit" id="submitBtn">Hantar</button>
@@ -282,7 +275,6 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqr-RioKue_1dzpXeNy
 const $=id=>document.getElementById(id);
 let entries = [];
 let selectedCategory = "";
-let noteOpen = false;
 let catPanelOpen = false;
 
 // Senarai 10 Kategori Aktiviti lengkap
@@ -514,20 +506,6 @@ $('type').addEventListener('change', () => {
  recalculatePoints();
 });
 $('description').addEventListener('input', recalculatePoints);
-
-$('toggleNoteBtn').addEventListener('click', () => {
- noteOpen = !noteOpen;
- $('noteWrap').classList.toggle('hidden', !noteOpen);
- $('toggleNoteBtn').textContent = noteOpen
-  ? '− Tutup ruang catatan (Pilihan)'
-  : '+ Tambah catatan (Pilihan), Bonus 5pt';
- if(noteOpen){
-  $('description').focus();
- } else {
-  $('description').value = '';
-  recalculatePoints();
- }
-});
 
 function showSurprise(cat, type, pts, hasBonus){
  const badge = $('surpriseBadge');
@@ -789,9 +767,6 @@ function resetFormState(){
  $('date').value = todayMY();
  $('time').value = nowTimeMY();
  $('bonusTag').textContent = "";
- noteOpen = false;
- $('noteWrap').classList.add('hidden');
- $('toggleNoteBtn').textContent = '+ Tambah catatan (Pilihan), Bonus 5pt';
  setCatPanelOpen(false);
  updateCatTriggerDisplay();
 }
