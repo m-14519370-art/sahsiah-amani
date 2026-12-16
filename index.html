@@ -16,7 +16,7 @@
 <link id="appleIcon" rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNGIzMjljIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzgwNjhkZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmQ1NGYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmZiMzAwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNiZykiLz4KICA8cGF0aCBkPSJNMjU2IDc2IEwzOTYgMTMwIFYyNDggQzM5NiAzNDIgMzM2IDQxNCAyNTYgNDQ0IEMxNzYgNDE0IDExNiAzNDIgMTE2IDI0OCBWMTMwIFoiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xNCIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjEyIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIyNTYsMTEyIDI3MSwxNDggMzEwLDE1MSAyODAsMTc2IDI4OSwyMTQgMjU2LDE5MyAyMjMsMjE0IDIzMiwxNzYgMjAyLDE1MSAyNDEsMTQ4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgPHRleHQgeD0iMjU2IiB5PSIzMTYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIxMTIiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSI0Ij5BWjwvdGV4dD4KICA8cmVjdCB4PSIxMzYiIHk9IjM0NCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIzNiIgcng9IjE4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgPHRleHQgeD0iMjU2IiB5PSIzNjgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzM5MjQ3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjEuNSI+U0FIU0lBSDwvdGV4dD4KPC9zdmc+">
 
 <style>
-:root{--purple:#6546c7;--deep:#392477;--pale:#f2efff;--ink:#25213a;--muted:#77738b;--line:#e8e4f2;--white:#fff}
+:root{--purple:#6546c7;--deep:#392477;--pale:#f2efff;--ink:#25213a;--muted:#77738b;--line:#e8e4f2;--white:#fff;--green:#1b7f4c;--green-bg:#e5f7ed;--green-border:#219653}
 *{box-sizing:border-box}body{margin:0;background:#f7f6fb;color:var(--ink);font:15px/1.5 Arial,sans-serif}
 header{background:linear-gradient(115deg,#4b329c,#8068df);color:white;padding:22px max(18px,calc((100% - 1180px)/2));}
 .brand{font-weight:800;font-size:21px;letter-spacing:.3px}.sub{opacity:.85;font-size:13px}
@@ -34,7 +34,7 @@ button.primary{background:var(--purple);color:white}button.secondary{background:
 .btn-trash:hover,.btn-trash:active{background:#fff0f0;color:#c93b3b}
 .btn-trash-all{background:#f7f5fc;color:#77738b;padding:7px 11px;font-size:12px;display:inline-flex;align-items:center;gap:5px;border-radius:9px}
 .btn-trash-all:hover{background:#fff0f0;color:#c93b3b}
-.record-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.record-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-align:left}
 .record-row:last-child{border:0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat strong{font-size:24px;display:block;color:var(--deep)}.stat span{font-size:12px;color:var(--muted)}
 .stat.highlight{background:var(--pale);border-color:#d8cff7}.stat.highlight strong{color:var(--purple)}
@@ -43,7 +43,39 @@ button.primary{background:var(--purple);color:white}button.secondary{background:
 .filter-summary{font-size:12px;color:var(--purple);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
 h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius:12px;padding:24px;text-align:center;color:var(--muted);background:#fcfbff}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #dcd7e9;border-radius:9px;padding:10px;font:inherit;background:white;color:var(--ink)}textarea{min-height:76px;resize:vertical}.field{margin-bottom:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);margin-top:12px}.record{padding:12px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}
+.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);margin-top:12px}.record{padding:12px 0;border-bottom:1px solid var(--line);text-align:left}.record:last-child{border:0}
+
+/* Reka Bentuk Pemilih Kategori Aktiviti (Gaya Kad Seperti Video) */
+.cat-picker-box{margin:14px 0 16px}
+.cat-search-wrap{position:relative;margin-bottom:12px}
+.cat-search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8e8a9e;pointer-events:none}
+.cat-search-input{width:100%;padding:11px 14px 11px 38px;border:1.5px solid #e2deee;border-radius:14px;background:#faf9fe;font-size:14px;outline:none;transition:border-color .15s}
+.cat-search-input:focus{border-color:var(--purple);background:#fff}
+.cat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:420px;overflow-y:auto;padding:2px}
+.cat-card{border:1.5px solid #ebe8f5;border-radius:16px;padding:13px 14px;background:#fff;cursor:pointer;display:flex;align-items:flex-start;gap:11px;transition:all .16s ease;text-align:left;position:relative}
+.cat-card:hover{border-color:#c6bbe8;background:#fcfbff}
+.cat-card.selected{border:2px solid var(--green-border);background:#f3fcf7;box-shadow:0 4px 14px rgba(33,150,83,.12)}
+.cat-card.limit-done{background:#fafafa;opacity:.88}
+.cat-emoji{width:40px;height:40px;border-radius:12px;background:#f4f2fa;display:grid;place-items:center;font-size:21px;flex-shrink:0;margin-top:1px}
+.cat-card.selected .cat-emoji{background:#dff5e8}
+.cat-body{flex:1;min-width:0}
+.cat-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
+.cat-title{font-weight:800;font-size:13.5px;color:#1e1b2e;line-height:1.25;letter-spacing:.2px}
+.cat-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.cat-pts-badge{background:var(--green);color:#fff;font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:99px;line-height:1.4}
+.cat-pts-badge.catatan-mode{background:#c93b3b}
+.cat-quota-badge{background:#f1eff7;color:#5f5b70;font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;white-space:nowrap}
+.cat-quota-badge.full{background:#e3f9ec;color:#1b6e3d}
+.cat-desc{font-size:12px;color:#6e6a80;line-height:1.38;margin:0}
+
+/* Butang + Tambah catatan (Pilihan), Bonus 5pt */
+.bonus-note-toggle{width:100%;border:1.5px dashed #b9e2ca;background:#f6fcf9;color:var(--green);border-radius:14px;padding:11px 14px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:all .15s ease;margin-top:6px}
+.bonus-note-toggle:hover{background:#ebf9f1;border-color:var(--green-border)}
+.bonus-note-hint{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 12px}
+.bonus-note-box{background:#f8fcf9;border:1.5px solid #cdebd9;border-radius:14px;padding:12px;margin:8px 0 12px}
+.btn-hantar-green{width:100%;padding:13px 16px;font-size:15px;font-weight:800;border-radius:14px;background:var(--green);color:#fff;border:0;cursor:pointer;box-shadow:0 6px 16px rgba(27,127,76,.22);transition:all .15s ease}
+.btn-hantar-green:hover{background:#166b40}
+.btn-hantar-green:disabled{opacity:.65;cursor:not-allowed}
 
 /* Pop-up Kejutan Tahniah */
 .surprise-backdrop{position:fixed;inset:0;background:rgba(28,18,62,.62);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:999;animation:fadeIn .2s ease}
@@ -58,7 +90,14 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes popBounce{0%{transform:scale(.72);opacity:0}100%{transform:scale(1);opacity:1}}
 
-@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.wrap{margin:16px auto}header{padding:18px}}
+@media(max-width:760px){
+ .layout{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .formgrid{grid-template-columns:1fr}
+ .cat-list{grid-template-columns:1fr;max-height:380px}
+ .wrap{margin:16px auto}
+ header{padding:18px}
+}
 </style>
 </head>
 <body>
@@ -99,35 +138,43 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
    <section id="add" class="hidden">
     <div class="card">
      <h3>Tambah rekod sahsiah</h3>
-     <p class="muted" style="font-size:13px">Rekod yang ditambah akan terus disimpan ke Google Sheets dan dipaparkan di telefon mak dan bapa.</p>
+     <p class="muted" style="font-size:13px;margin-top:0">Pilih kad aktiviti di bawah. Rekod akan terus disimpan ke Google Sheets dan dipaparkan di telefon mak dan bapa.</p>
      <form id="entryForm">
       <div class="formgrid">
        <div class="field"><label for="date">Tarikh</label><input id="date" type="date" required></div>
        <div class="field"><label for="time">Masa</label><input id="time" type="time" required></div>
-       <div class="field"><label for="category">Kategori</label><select id="category" required>
-        <option value="">Pilih kategori</option>
-        <option value="Letak barang">Letak barang</option>
-        <option value="Amalan baik">Amalan baik</option>
-        <option value="Kemas bilik">Kemas bilik</option>
-        <option value="Hormat adik beradik">Hormat adik beradik</option>
-        <option value="Percakapan">Percakapan</option>
-        <option value="Kerjasama">Kerjasama</option>
-        <option value="Disiplin">Disiplin</option>
-        <option value="Kemas hall">Kemas hall</option>
-        <option value="Buat sendiri">Buat sendiri</option>
-        <option value="Belajar">Belajar</option>
-        <option value="Kejujuran">Kejujuran</option>
-        <option value="Kepimpinan">Kepimpinan</option>
-        <option value="Lain-lain">Lain-lain</option>
-       </select></div>
-       <div class="field"><label for="type">Jenis rekod</label><select id="type" required><option value="">Pilih jenis</option><option value="positif">Amalan baik / positif (+)</option><option value="catatan">Catatan / perhatian (-)</option></select></div>
       </div>
+
+      <!-- Pemilih Kategori Gaya Kad seperti Video -->
+      <div class="cat-picker-box">
+       <label style="margin-bottom:8px">Pilih Aktiviti / Kategori</label>
+       <div class="cat-search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input id="catSearch" class="cat-search-input" type="search" placeholder="Cari aktiviti...">
+       </div>
+       <input type="hidden" id="category" required>
+       <div id="categoryCards" class="cat-list"></div>
+      </div>
+
       <div class="formgrid">
-       <div class="field"><label for="points">Mata</label><input id="points" type="number" min="0" max="100" placeholder="Pilih kategori atau taip mata" required></div>
-       <div class="field"><label for="by">Direkod oleh</label><input id="by" placeholder="Contoh: Ibu / Ayah / Cikgu"></div>
+       <div class="field"><label for="type">Jenis rekod</label><select id="type" required><option value="positif">Amalan baik / positif (+)</option><option value="catatan">Catatan / perhatian (-)</option></select></div>
+       <div class="field"><label for="points">Mata <span id="bonusTag" class="muted" style="font-weight:400"></span></label><input id="points" type="number" min="0" max="100" placeholder="Pilih aktiviti di atas" required></div>
       </div>
-      <div class="field"><label for="description">Catatan <span class="muted" style="font-weight:400">(Pilihan)</span></label><textarea id="description" placeholder="Tulis catatan ringkas (boleh dikosongkan)..."></textarea></div>
-      <div class="actions"><button class="primary" type="submit" id="submitBtn">Simpan rekod</button><button class="secondary" type="button" id="resetBtn">Kosongkan borang</button></div>
+
+      <div class="field"><label for="by">Direkod oleh</label><input id="by" placeholder="Contoh: Ibu / Ayah / Cikgu"></div>
+
+      <!-- Bahagian Tambah Catatan (Pilihan), Bonus 5pt -->
+      <button type="button" id="toggleNoteBtn" class="bonus-note-toggle">+ Tambah catatan (Pilihan), Bonus 5pt</button>
+      <div id="noteWrap" class="bonus-note-box hidden">
+       <label for="description" style="color:var(--green)">Catatan (Pilihan · +5 mata bonus jika diisi)</label>
+       <textarea id="description" placeholder="Tulis catatan ringkas aktiviti anak untuk dapat +5 mata bonus..."></textarea>
+      </div>
+      <div class="bonus-note-hint">Tanpa catatan pun tetap dapat mata penuh aktiviti. Catatan hanya untuk bonus.</div>
+
+      <div class="actions" style="flex-direction:column">
+       <button class="btn-hantar-green" type="submit" id="submitBtn">Hantar</button>
+       <button class="secondary" type="button" id="resetBtn" style="width:100%">Kosongkan pilihan</button>
+      </div>
      </form>
     </div>
    </section>
@@ -157,7 +204,7 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
  <div class="surprise-card">
   <div id="surpriseBadge" class="surprise-badge">⭐</div>
   <h2 id="surpriseTitle" class="surprise-title">Tahniah Amani!</h2>
-  <div id="surprisePts" class="surprise-pts">+5 Mata</div>
+  <div id="surprisePts" class="surprise-pts">+10 Mata</div>
   <p id="surpriseSub" class="surprise-sub">Rekod berjaya disimpan. Teruskan amalan baik!</p>
   <button type="button" id="closeSurpriseBtn" class="surprise-btn">Teruskan</button>
  </div>
@@ -204,52 +251,209 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqr-RioKue_1dzpXeNy
 
 const $=id=>document.getElementById(id);
 let entries = [];
+let selectedCategory = "";
+let noteOpen = false;
 
-// Mata automatik mengikut kategori
-const CATEGORY_POINTS = {
- "Letak barang": 3,
- "Amalan baik": 3,
- "Kemas bilik": 5,
- "Hormat adik beradik": 5,
- "Percakapan": 5,
- "Kerjasama": 5,
- "Disiplin": 5,
- "Lain-lain": 5,
- "Kemas hall": 8,
- "Buat sendiri": 8,
- "Belajar": 10,
- "Kejujuran": 10,
- "Kepimpinan": 10
-};
-
-function getAutoPoints(cat, type){
- const base = CATEGORY_POINTS[cat] || 5;
- if(type === 'catatan'){
-  return base >= 8 ? 5 : 3;
+// Senarai 9 Kategori Aktiviti lengkap 100% seperti dalam video rujukan
+const ACTIVITIES = [
+ {
+  id: "MEMBACA BUKU 15 MINIT",
+  title: "MEMBACA BUKU 15 MINIT",
+  desc: "Ajak anak baca buku/e-book yang menarik supaya dia kurangkan penggunaan gajet.",
+  icon: "📕",
+  points: 10,
+  dailyLimit: 2
+ },
+ {
+  id: "SIAPKAN KERJA RUMAH / BELAJAR",
+  title: "SIAPKAN KERJA RUMAH / BELAJAR",
+  desc: "Sediakan waktu tenang untuk anak siapkan kerja rumah, tanpa gangguan gajet",
+  icon: "📚",
+  points: 10,
+  dailyLimit: 2
+ },
+ {
+  id: "KEMAS BILIK SENDIRI",
+  title: "KEMAS BILIK SENDIRI",
+  desc: "Latih anak kemas bilik sendiri, kecil-kecil ajar tanggungjawab jaga ruang sendiri",
+  icon: "🧹",
+  points: 10,
+  dailyLimit: 2
+ },
+ {
+  id: "BERADAB & BERCAKAP SOPAN",
+  title: "BERADAB & BERCAKAP SOPAN",
+  desc: "Puji anak bila dia beri salam, ucap terima kasih dan bercakap dengan sopan",
+  icon: "🤝",
+  points: 20,
+  dailyLimit: 1
+ },
+ {
+  id: "SAYANGI & HORMATI ADIK BERADIK/SAUDARA",
+  title: "SAYANGI & HORMATI ADIK BERADIK/SAUDARA",
+  desc: "Galakkan anak bantu, berkongsi dan bercakap baik dengan adik beradik atau saudara",
+  icon: "💕",
+  points: 30,
+  dailyLimit: 2
+ },
+ {
+  id: "BANTU JIRAN & KOMUNITI",
+  title: "BANTU JIRAN & KOMUNITI",
+  desc: "Bawa anak bantu jiran atau sertai aktiviti kebersihan/kebajikan di kawasan rumah",
+  icon: "🏘️",
+  points: 20,
+  dailyLimit: 1
+ },
+ {
+  id: "AMALAN KEROHANIAN/KEAGAMAAN",
+  title: "AMALAN KEROHANIAN/KEAGAMAAN",
+  desc: "Galakkan anak meneruskan amalan kerohanian mengikut kepercayaan keluarga",
+  icon: "📖",
+  points: 10,
+  dailyLimit: 2
+ },
+ {
+  id: "MAKAN SIHAT",
+  title: "MAKAN SIHAT",
+  desc: "Sediakan makanan seimbang, kurangkan gula dan makanan segera",
+  icon: "🥗",
+  points: 15,
+  dailyLimit: 2
+ },
+ {
+  id: "MEMBANTU IBU BAPA",
+  title: "MEMBANTU IBU BAPA",
+  desc: "Beri anak tugas mudah di rumah seperti lipat kain atau basuh pinggan",
+  icon: "🏠",
+  points: 10,
+  dailyLimit: 2
+ },
+ {
+  id: "BUANG SAMPAH & JAGA KEBERSIHAN RUMAH",
+  title: "BUANG SAMPAH & JAGA KEBERSIHAN RUMAH",
+  desc: "Latih anak buang sampah dan jaga kebersihan ruang rumah setiap hari",
+  icon: "🗑️",
+  points: 10,
+  dailyLimit: 1
  }
- return base;
+];
+
+function getActivityById(id){
+ return ACTIVITIES.find(a => a.id.toLowerCase() === String(id || '').trim().toLowerCase());
 }
 
-function fillPointsFromCategory(){
- const cat = $('category').value;
- if(!cat){
+// Kira berapa kali kategori tertentu sudah direkod pada tarikh pilihan (lalai hari ini)
+function getDailyDoneCount(catTitle, targetDateStr){
+ const dateKey = targetDateStr || todayMY();
+ const normTarget = catTitle.trim().toLowerCase();
+ return entries.filter(e => {
+  const eDate = getDateKeyMY(e.date);
+  const eCat = String(e.category || '').trim().toLowerCase();
+  return eDate === dateKey && eCat === normTarget && e.type === 'positif';
+ }).length;
+}
+
+function getAutoPoints(catTitle, type, hasNoteBonus){
+ const act = getActivityById(catTitle);
+ const base = act ? act.points : 10;
+ if(type === 'catatan'){
+  return base >= 20 ? 10 : 5;
+ }
+ const bonus = hasNoteBonus ? 5 : 0;
+ return base + bonus;
+}
+
+function recalculatePoints(){
+ if(!selectedCategory){
   $('points').value = '';
+  $('bonusTag').textContent = '';
   return;
  }
- if(!$('type').value){
-  $('type').value = 'positif';
- }
- $('points').value = getAutoPoints(cat, $('type').value);
+ const typeVal = $('type').value || 'positif';
+ const hasNote = $('description').value.trim().length > 0 && typeVal === 'positif';
+ $('points').value = getAutoPoints(selectedCategory, typeVal, hasNote);
+ $('bonusTag').textContent = hasNote ? '(Termasuk +5 bonus catatan)' : '';
 }
 
-$('category').addEventListener('change', fillPointsFromCategory);
+function renderCategoryCards(){
+ const query = ($('catSearch').value || '').trim().toLowerCase();
+ const typeVal = $('type').value || 'positif';
+ const selectedDate = $('date').value || todayMY();
+
+ const filtered = ACTIVITIES.filter(act =>
+  !query ||
+  act.title.toLowerCase().includes(query) ||
+  act.desc.toLowerCase().includes(query)
+ );
+
+ if(!filtered.length){
+  $('categoryCards').innerHTML = '<div class="empty" style="grid-column:1/-1;padding:18px">Tiada aktiviti sepadan dengan carian anda.</div>';
+  return;
+ }
+
+ $('categoryCards').innerHTML = filtered.map(act => {
+  const isSelected = selectedCategory === act.title;
+  const doneToday = getDailyDoneCount(act.title, selectedDate);
+  const isFull = doneToday >= act.dailyLimit;
+  const dispPts = typeVal === 'catatan' ? `-${getAutoPoints(act.title, 'catatan', false)}` : `+${act.points}`;
+  const badgeClass = typeVal === 'catatan' ? 'cat-pts-badge catatan-mode' : 'cat-pts-badge';
+  const quotaClass = isFull ? 'cat-quota-badge full' : 'cat-quota-badge';
+
+  return `<div class="cat-card ${isSelected ? 'selected' : ''} ${isFull ? 'limit-done' : ''}" data-cat="${esc(act.title)}" role="button" tabindex="0">
+   <div class="cat-emoji">${act.icon}</div>
+   <div class="cat-body">
+    <div class="cat-top">
+     <div class="cat-title">${esc(act.title)}</div>
+     <div class="cat-meta">
+      <span class="${badgeClass}">${dispPts}</span>
+      <span class="${quotaClass}">${doneToday}/${act.dailyLimit} hari ini</span>
+     </div>
+    </div>
+    <p class="cat-desc">${esc(act.desc)}</p>
+   </div>
+  </div>`;
+ }).join('');
+
+ document.querySelectorAll('.cat-card').forEach(card => {
+  const pick = () => {
+   selectedCategory = card.dataset.cat;
+   $('category').value = selectedCategory;
+   renderCategoryCards();
+   recalculatePoints();
+  };
+  card.addEventListener('click', pick);
+  card.addEventListener('keydown', e => {
+   if(e.key === 'Enter' || e.key === ' '){
+    e.preventDefault();
+    pick();
+   }
+  });
+ });
+}
+
+$('catSearch').addEventListener('input', renderCategoryCards);
+$('date').addEventListener('change', renderCategoryCards);
 $('type').addEventListener('change', () => {
- if($('category').value){
-  $('points').value = getAutoPoints($('category').value, $('type').value);
+ renderCategoryCards();
+ recalculatePoints();
+});
+$('description').addEventListener('input', recalculatePoints);
+
+$('toggleNoteBtn').addEventListener('click', () => {
+ noteOpen = !noteOpen;
+ $('noteWrap').classList.toggle('hidden', !noteOpen);
+ $('toggleNoteBtn').textContent = noteOpen
+  ? '− Tutup ruang catatan (Pilihan)'
+  : '+ Tambah catatan (Pilihan), Bonus 5pt';
+ if(noteOpen){
+  $('description').focus();
+ } else {
+  $('description').value = '';
+  recalculatePoints();
  }
 });
 
-function showSurprise(cat, type, pts){
+function showSurprise(cat, type, pts, hasBonus){
  const badge = $('surpriseBadge');
  const title = $('surpriseTitle');
  const ptsEl = $('surprisePts');
@@ -261,14 +465,16 @@ function showSurprise(cat, type, pts){
   title.textContent = 'Catatan Direkodkan';
   ptsEl.textContent = `-${pts} Mata`;
   ptsEl.className = 'surprise-pts note';
-  sub.textContent = `Kategori "${cat}" telah direkodkan. Jom perbaiki lagi selepas ini!`;
+  sub.textContent = `Aktiviti "${cat}" telah direkodkan. Jom perbaiki lagi selepas ini!`;
  } else {
-  badge.textContent = pts >= 8 ? '🏆' : '⭐';
+  badge.textContent = pts >= 20 ? '🏆' : '⭐';
   badge.className = 'surprise-badge';
-  title.textContent = pts >= 8 ? 'Hebatnya Amani!' : 'Tahniah Amani!';
+  title.textContent = pts >= 20 ? 'Hebatnya Amani!' : 'Tahniah Amani!';
   ptsEl.textContent = `Dapat +${pts} Mata!`;
   ptsEl.className = 'surprise-pts';
-  sub.textContent = `Syabas untuk "${cat}"! Teruskan usaha cemerlang.`;
+  sub.textContent = hasBonus
+   ? `Syabas untuk "${cat}" (termasuk +5 mata bonus catatan)!`
+   : `Syabas untuk "${cat}"! Teruskan amalan baik.`;
  }
  $('surpriseModal').classList.remove('hidden');
 }
@@ -329,12 +535,19 @@ function currentMonthMY(){
  return todayMY().slice(0, 7);
 }
 
-// Dapatkan kunci bulan YYYY-MM ikut zon masa Malaysia (Asia/Kuala_Lumpur)
-function getMonthKeyMY(rawDate){
+// Dapatkan kunci tarikh YYYY-MM-DD ikut zon masa Malaysia
+function getDateKeyMY(rawDate){
  if(!rawDate) return '';
+ if(/^\d{4}-\d{2}-\d{2}$/.test(String(rawDate).trim())) return String(rawDate).trim();
  const d = new Date(rawDate);
  if(isNaN(d.getTime())) return '';
- return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).slice(0, 7);
+ return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kuala_Lumpur' });
+}
+
+// Dapatkan kunci bulan YYYY-MM ikut zon masa Malaysia (Asia/Kuala_Lumpur)
+function getMonthKeyMY(rawDate){
+ const dk = getDateKeyMY(rawDate);
+ return dk ? dk.slice(0, 7) : '';
 }
 
 // Format nama bulan Bahasa Melayu (contoh: Disember 2026)
@@ -396,6 +609,7 @@ async function loadSheets(){
   entries = Array.isArray(data) ? data : [];
   setStatus("GOOGLE SHEETS AKTIF · SYNC", true);
   populateMonthDropdown();
+  renderCategoryCards();
   render();
  } catch (err) {
   setStatus("RALAT SAMBUNGAN", false);
@@ -408,6 +622,7 @@ function show(tab){
  if(tab === 'add'){
   if(!$('date').value) $('date').value = todayMY();
   $('time').value = nowTimeMY();
+  renderCategoryCards();
  }
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
@@ -456,7 +671,9 @@ function render(){
   const { text, timeStr } = splitDescAndTime(e.description);
   const masaBadge = timeStr ? ` · ${esc(timeStr)}` : '';
   const descHtml = text ? `<div>${esc(text)}</div>` : '';
-  return `<div><b>${esc(e.category)}</b> · ${tarikhCantik}${masaBadge} <span class="pill">${e.type==='positif'?'Positif':'Catatan'}</span>${descHtml}<small class="muted">${ptsText}${e.by?'Direkod oleh: '+esc(e.by):''}</small></div>`;
+  const actObj = getActivityById(e.category);
+  const iconPrefix = actObj ? `${actObj.icon} ` : '';
+  return `<div><b>${iconPrefix}${esc(e.category)}</b> · ${tarikhCantik}${masaBadge} <span class="pill">${e.type==='positif'?'Positif':'Catatan'}</span>${descHtml}<small class="muted">${ptsText}${e.by?'Direkod oleh: '+esc(e.by):''}</small></div>`;
  };
 
  $('recent').innerHTML=entries.length?entries.slice(-3).reverse().map(e=>`<div class="record">${itemBody(e)}</div>`).join(''):'<div class="empty">Belum ada rekod sahsiah. Tambah rekod pertama apabila bersedia.</div>';
@@ -489,18 +706,38 @@ async function removeEntry(id){
 }
 window.removeEntry=removeEntry;
 
+function resetFormState(){
+ $('entryForm').reset();
+ selectedCategory = "";
+ $('category').value = "";
+ $('catSearch').value = "";
+ $('date').value = todayMY();
+ $('time').value = nowTimeMY();
+ $('bonusTag').textContent = "";
+ noteOpen = false;
+ $('noteWrap').classList.add('hidden');
+ $('toggleNoteBtn').textContent = '+ Tambah catatan (Pilihan), Bonus 5pt';
+ renderCategoryCards();
+}
+
 $('entryForm').addEventListener('submit', async e => {
  e.preventDefault();
+ if(!selectedCategory){
+  alert('Sila pilih satu kad aktiviti terlebih dahulu.');
+  return;
+ }
  const btn = $('submitBtn');
  btn.disabled = true;
  btn.textContent = "Menyimpan...";
- const catVal = $('category').value;
+ const catVal = selectedCategory;
  const typeVal = $('type').value;
- const rawPts = $('points').value.trim();
- const finalPts = rawPts !== '' ? Number(rawPts) : getAutoPoints(catVal, typeVal);
- const timeVal = $('time').value || nowTimeMY();
  const cleanDesc = $('description').value.trim();
+ const hasBonus = cleanDesc.length > 0 && typeVal === 'positif';
+ const rawPts = $('points').value.trim();
+ const finalPts = rawPts !== '' ? Number(rawPts) : getAutoPoints(catVal, typeVal, hasBonus);
+ const timeVal = $('time').value || nowTimeMY();
  const descWithTime = cleanDesc ? `${cleanDesc} [⏰ ${timeVal}]` : `[⏰ ${timeVal}]`;
+
  await sendAction({
   action: 'add',
   id: Date.now().toString(),
@@ -511,20 +748,15 @@ $('entryForm').addEventListener('submit', async e => {
   description: descWithTime,
   by: $('by').value
  });
- e.target.reset();
- $('date').value = todayMY();
- $('time').value = nowTimeMY();
+
+ resetFormState();
  btn.disabled = false;
- btn.textContent = "Simpan rekod";
+ btn.textContent = "Hantar";
  show('records');
- showSurprise(catVal, typeVal, finalPts);
+ showSurprise(catVal, typeVal, finalPts, hasBonus);
 });
 
-$('resetBtn').addEventListener('click', () => {
- $('entryForm').reset();
- $('date').value = todayMY();
- $('time').value = nowTimeMY();
-});
+$('resetBtn').addEventListener('click', resetFormState);
 
 $('clear').addEventListener('click', async () => {
  if(confirm('Padam SEMUA rekod dari Google Sheets? Tindakan ini akan memadam rekod di semua telefon.')){
@@ -534,6 +766,7 @@ $('clear').addEventListener('click', async () => {
 
 $('date').value = todayMY();
 $('time').value = nowTimeMY();
+renderCategoryCards();
 populateMonthDropdown();
 loadSheets();
 setInterval(loadSheets, 10000);
