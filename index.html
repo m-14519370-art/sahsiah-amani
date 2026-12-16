@@ -16,7 +16,7 @@
 <link id="appleIcon" rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNGIzMjljIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzgwNjhkZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmQ1NGYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmZiMzAwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNiZykiLz4KICA8cGF0aCBkPSJNMjU2IDc2IEwzOTYgMTMwIFYyNDggQzM5NiAzNDIgMzM2IDQxNCAyNTYgNDQ0IEMxNzYgNDE0IDExNiAzNDIgMTE2IDI0OCBWMTMwIFoiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xNCIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjEyIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIyNTYsMTEyIDI3MSwxNDggMzEwLDE1MSAyODAsMTc2IDI4OSwyMTQgMjU2LDE5MyAyMjMsMjE0IDIzMiwxNzYgMjAyLDE1MSAyNDEsMTQ4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgPHRleHQgeD0iMjU2IiB5PSIzMTYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIxMTIiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSI0Ij5BWjwvdGV4dD4KICA8cmVjdCB4PSIxMzYiIHk9IjM0NCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIzNiIgcng9IjE4IiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgPHRleHQgeD0iMjU2IiB5PSIzNjgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzM5MjQ3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjEuNSI+U0FIU0lBSDwvdGV4dD4KPC9zdmc+">
 
 <style>
-:root{--purple:#6546c7;--deep:#392477;--pale:#f2efff;--ink:#25213a;--muted:#77738b;--line:#e8e4f2;--white:#fff;--green:#1b7f4c;--green-bg:#e5f7ed;--green-border:#219653}
+:root{--purple:#6546c7;--deep:#392477;--pale:#f2efff;--pale-border:#d7cdf8;--ink:#25213a;--muted:#77738b;--line:#e8e4f2;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:#f7f6fb;color:var(--ink);font:15px/1.5 Arial,sans-serif}
 header{background:linear-gradient(115deg,#4b329c,#8068df);color:white;padding:22px max(18px,calc((100% - 1180px)/2));}
 .brand{font-weight:800;font-size:21px;letter-spacing:.3px}.sub{opacity:.85;font-size:13px}
@@ -45,37 +45,54 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #dcd7e9;border-radius:9px;padding:10px;font:inherit;background:white;color:var(--ink)}textarea{min-height:76px;resize:vertical}.field{margin-bottom:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .hidden{display:none!important}.notice{font-size:12px;color:var(--muted);margin-top:12px}.record{padding:12px 0;border-bottom:1px solid var(--line);text-align:left}.record:last-child{border:0}
 
-/* Reka Bentuk Pemilih Kategori Aktiviti (Gaya Kad Seperti Video) */
-.cat-picker-box{margin:14px 0 16px}
-.cat-search-wrap{position:relative;margin-bottom:12px}
-.cat-search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8e8a9e;pointer-events:none}
-.cat-search-input{width:100%;padding:11px 14px 11px 38px;border:1.5px solid #e2deee;border-radius:14px;background:#faf9fe;font-size:14px;outline:none;transition:border-color .15s}
-.cat-search-input:focus{border-color:var(--purple);background:#fff}
-.cat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:420px;overflow-y:auto;padding:2px}
-.cat-card{border:1.5px solid #ebe8f5;border-radius:16px;padding:13px 14px;background:#fff;cursor:pointer;display:flex;align-items:flex-start;gap:11px;transition:all .16s ease;text-align:left;position:relative}
-.cat-card:hover{border-color:#c6bbe8;background:#fcfbff}
-.cat-card.selected{border:2px solid var(--green-border);background:#f3fcf7;box-shadow:0 4px 14px rgba(33,150,83,.12)}
-.cat-card.limit-done{background:#fafafa;opacity:.88}
-.cat-emoji{width:40px;height:40px;border-radius:12px;background:#f4f2fa;display:grid;place-items:center;font-size:21px;flex-shrink:0;margin-top:1px}
-.cat-card.selected .cat-emoji{background:#dff5e8}
+/* Butang Trigger Kategori (Klik baru buka semua pilihan kad) */
+.cat-picker-box{margin:4px 0 14px;position:relative}
+.cat-trigger{width:100%;border:1.5px solid #dcd7e9;border-radius:12px;padding:11px 14px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;font-weight:600;transition:all .16s ease}
+.cat-trigger:hover{border-color:#b8a7ea;background:#fcfbff}
+.cat-trigger.open{border-color:var(--purple);box-shadow:0 0 0 3px rgba(101,70,199,.14);background:#faf8ff}
+.cat-trigger.has-value{border-color:var(--purple);background:var(--pale)}
+.cat-trigger-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.cat-trigger-icon{width:32px;height:32px;border-radius:9px;background:#eeeaf8;color:var(--purple);display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.cat-trigger.has-value .cat-trigger-icon{background:#fff}
+.cat-trigger-text{font-size:14px;font-weight:700;color:var(--deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-trigger-placeholder{font-size:14px;font-weight:400;color:var(--muted)}
+.cat-trigger-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cat-trigger-pts{background:var(--purple);color:#fff;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px}
+.cat-chevron{color:var(--purple);transition:transform .2s ease;flex-shrink:0}
+.cat-trigger.open .cat-chevron{transform:rotate(180deg)}
+
+/* Panel Pilihan Kad Kategori (Tema Purple) */
+.cat-dropdown-panel{margin-top:8px;border:1.5px solid var(--pale-border);border-radius:16px;background:#fcfbff;padding:12px;box-shadow:0 12px 30px rgba(57,36,119,.12);animation:panelSlide .18s ease}
+@keyframes panelSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.cat-search-wrap{position:relative;margin-bottom:10px}
+.cat-search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--purple);pointer-events:none}
+.cat-search-input{width:100%;padding:10px 14px 10px 38px;border:1.5px solid #dfd7f7;border-radius:12px;background:#fff;font-size:14px;outline:none;transition:border-color .15s}
+.cat-search-input:focus{border-color:var(--purple)}
+.cat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:390px;overflow-y:auto;padding:2px}
+.cat-card{border:1.5px solid #e8e3f7;border-radius:15px;padding:12px 13px;background:#fff;cursor:pointer;display:flex;align-items:flex-start;gap:11px;transition:all .16s ease;text-align:left;position:relative}
+.cat-card:hover{border-color:#b6a4ea;background:#faf8ff}
+.cat-card.selected{border:2px solid var(--purple);background:var(--pale);box-shadow:0 4px 14px rgba(101,70,199,.15)}
+.cat-card.limit-done{background:#faf9fd;opacity:.88}
+.cat-emoji{width:40px;height:40px;border-radius:12px;background:var(--pale);display:grid;place-items:center;font-size:21px;flex-shrink:0;margin-top:1px}
+.cat-card.selected .cat-emoji{background:#fff}
 .cat-body{flex:1;min-width:0}
 .cat-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
-.cat-title{font-weight:800;font-size:13.5px;color:#1e1b2e;line-height:1.25;letter-spacing:.2px}
+.cat-title{font-weight:800;font-size:13px;color:var(--deep);line-height:1.25;letter-spacing:.2px}
 .cat-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
-.cat-pts-badge{background:var(--green);color:#fff;font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:99px;line-height:1.4}
+.cat-pts-badge{background:var(--purple);color:#fff;font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:99px;line-height:1.4}
 .cat-pts-badge.catatan-mode{background:#c93b3b}
-.cat-quota-badge{background:#f1eff7;color:#5f5b70;font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;white-space:nowrap}
-.cat-quota-badge.full{background:#e3f9ec;color:#1b6e3d}
+.cat-quota-badge{background:#f1eef9;color:#5f5682;font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;white-space:nowrap}
+.cat-quota-badge.full{background:#e7e0ff;color:var(--deep)}
 .cat-desc{font-size:12px;color:#6e6a80;line-height:1.38;margin:0}
 
-/* Butang + Tambah catatan (Pilihan), Bonus 5pt */
-.bonus-note-toggle{width:100%;border:1.5px dashed #b9e2ca;background:#f6fcf9;color:var(--green);border-radius:14px;padding:11px 14px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:all .15s ease;margin-top:6px}
-.bonus-note-toggle:hover{background:#ebf9f1;border-color:var(--green-border)}
+/* Butang + Tambah catatan (Pilihan), Bonus 5pt (Tema Purple) */
+.bonus-note-toggle{width:100%;border:1.5px dashed #c4b5f5;background:#faf8ff;color:var(--purple);border-radius:14px;padding:11px 14px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:all .15s ease;margin-top:6px}
+.bonus-note-toggle:hover{background:var(--pale);border-color:var(--purple)}
 .bonus-note-hint{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 12px}
-.bonus-note-box{background:#f8fcf9;border:1.5px solid #cdebd9;border-radius:14px;padding:12px;margin:8px 0 12px}
-.btn-hantar-green{width:100%;padding:13px 16px;font-size:15px;font-weight:800;border-radius:14px;background:var(--green);color:#fff;border:0;cursor:pointer;box-shadow:0 6px 16px rgba(27,127,76,.22);transition:all .15s ease}
-.btn-hantar-green:hover{background:#166b40}
-.btn-hantar-green:disabled{opacity:.65;cursor:not-allowed}
+.bonus-note-box{background:#faf8ff;border:1.5px solid var(--pale-border);border-radius:14px;padding:12px;margin:8px 0 12px}
+.btn-hantar-purple{width:100%;padding:13px 16px;font-size:15px;font-weight:800;border-radius:14px;background:linear-gradient(115deg,#4b329c,#7456d6);color:#fff;border:0;cursor:pointer;box-shadow:0 6px 16px rgba(101,70,199,.25);transition:all .15s ease}
+.btn-hantar-purple:hover{background:linear-gradient(115deg,#3e2885,#6546c7)}
+.btn-hantar-purple:disabled{opacity:.65;cursor:not-allowed}
 
 /* Pop-up Kejutan Tahniah */
 .surprise-backdrop{position:fixed;inset:0;background:rgba(28,18,62,.62);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:999;animation:fadeIn .2s ease}
@@ -94,7 +111,7 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
  .layout{grid-template-columns:1fr}
  .stats{grid-template-columns:1fr 1fr}
  .formgrid{grid-template-columns:1fr}
- .cat-list{grid-template-columns:1fr;max-height:380px}
+ .cat-list{grid-template-columns:1fr;max-height:360px}
  .wrap{margin:16px auto}
  header{padding:18px}
 }
@@ -138,27 +155,40 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
    <section id="add" class="hidden">
     <div class="card">
      <h3>Tambah rekod sahsiah</h3>
-     <p class="muted" style="font-size:13px;margin-top:0">Pilih kad aktiviti di bawah. Rekod akan terus disimpan ke Google Sheets dan dipaparkan di telefon mak dan bapa.</p>
+     <p class="muted" style="font-size:13px;margin-top:0">Tekan ruang kategori untuk pilih aktiviti. Rekod akan terus disimpan ke Google Sheets dan dipaparkan di telefon mak dan bapa.</p>
      <form id="entryForm">
       <div class="formgrid">
        <div class="field"><label for="date">Tarikh</label><input id="date" type="date" required></div>
        <div class="field"><label for="time">Masa</label><input id="time" type="time" required></div>
       </div>
 
-      <!-- Pemilih Kategori Gaya Kad seperti Video -->
-      <div class="cat-picker-box">
-       <label style="margin-bottom:8px">Pilih Aktiviti / Kategori</label>
-       <div class="cat-search-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input id="catSearch" class="cat-search-input" type="search" placeholder="Cari aktiviti...">
-       </div>
+      <!-- Ruang Kategori: Klik baru keluar semua kad pilihan (Tema Purple) -->
+      <div class="cat-picker-box" id="catPickerBox">
+       <label for="catTriggerBtn">Kategori</label>
        <input type="hidden" id="category" required>
-       <div id="categoryCards" class="cat-list"></div>
+       <button type="button" id="catTriggerBtn" class="cat-trigger" aria-expanded="false">
+        <span class="cat-trigger-left">
+         <span id="catTriggerIcon" class="cat-trigger-icon">✨</span>
+         <span id="catTriggerLabel" class="cat-trigger-placeholder">Tekan untuk pilih kategori aktiviti...</span>
+        </span>
+        <span class="cat-trigger-right">
+         <span id="catTriggerPts" class="cat-trigger-pts hidden">+10</span>
+         <svg class="cat-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+       </button>
+
+       <div id="catDropdownPanel" class="cat-dropdown-panel hidden">
+        <div class="cat-search-wrap">
+         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+         <input id="catSearch" class="cat-search-input" type="search" placeholder="Cari aktiviti...">
+        </div>
+        <div id="categoryCards" class="cat-list"></div>
+       </div>
       </div>
 
       <div class="formgrid">
        <div class="field"><label for="type">Jenis rekod</label><select id="type" required><option value="positif">Amalan baik / positif (+)</option><option value="catatan">Catatan / perhatian (-)</option></select></div>
-       <div class="field"><label for="points">Mata <span id="bonusTag" class="muted" style="font-weight:400"></span></label><input id="points" type="number" min="0" max="100" placeholder="Pilih aktiviti di atas" required></div>
+       <div class="field"><label for="points">Mata <span id="bonusTag" class="muted" style="font-weight:400"></span></label><input id="points" type="number" min="0" max="100" placeholder="Pilih kategori di atas" required></div>
       </div>
 
       <div class="field"><label for="by">Direkod oleh</label><input id="by" placeholder="Contoh: Ibu / Ayah / Cikgu"></div>
@@ -166,13 +196,13 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
       <!-- Bahagian Tambah Catatan (Pilihan), Bonus 5pt -->
       <button type="button" id="toggleNoteBtn" class="bonus-note-toggle">+ Tambah catatan (Pilihan), Bonus 5pt</button>
       <div id="noteWrap" class="bonus-note-box hidden">
-       <label for="description" style="color:var(--green)">Catatan (Pilihan · +5 mata bonus jika diisi)</label>
+       <label for="description" style="color:var(--purple)">Catatan (Pilihan · +5 mata bonus jika diisi)</label>
        <textarea id="description" placeholder="Tulis catatan ringkas aktiviti anak untuk dapat +5 mata bonus..."></textarea>
       </div>
       <div class="bonus-note-hint">Tanpa catatan pun tetap dapat mata penuh aktiviti. Catatan hanya untuk bonus.</div>
 
       <div class="actions" style="flex-direction:column">
-       <button class="btn-hantar-green" type="submit" id="submitBtn">Hantar</button>
+       <button class="btn-hantar-purple" type="submit" id="submitBtn">Hantar</button>
        <button class="secondary" type="button" id="resetBtn" style="width:100%">Kosongkan pilihan</button>
       </div>
      </form>
@@ -253,8 +283,9 @@ const $=id=>document.getElementById(id);
 let entries = [];
 let selectedCategory = "";
 let noteOpen = false;
+let catPanelOpen = false;
 
-// Senarai 9 Kategori Aktiviti lengkap 100% seperti dalam video rujukan
+// Senarai 10 Kategori Aktiviti lengkap
 const ACTIVITIES = [
  {
   id: "MEMBACA BUKU 15 MINIT",
@@ -342,6 +373,50 @@ function getActivityById(id){
  return ACTIVITIES.find(a => a.id.toLowerCase() === String(id || '').trim().toLowerCase());
 }
 
+function setCatPanelOpen(open){
+ catPanelOpen = open;
+ $('catDropdownPanel').classList.toggle('hidden', !open);
+ $('catTriggerBtn').classList.toggle('open', open);
+ $('catTriggerBtn').setAttribute('aria-expanded', String(open));
+ if(open){
+  renderCategoryCards();
+  setTimeout(() => $('catSearch').focus(), 40);
+ }
+}
+
+function updateCatTriggerDisplay(){
+ const btn = $('catTriggerBtn');
+ const iconEl = $('catTriggerIcon');
+ const labelEl = $('catTriggerLabel');
+ const ptsEl = $('catTriggerPts');
+ const typeVal = $('type').value || 'positif';
+
+ if(!selectedCategory){
+  btn.classList.remove('has-value');
+  iconEl.textContent = '✨';
+  labelEl.textContent = 'Tekan untuk pilih kategori aktiviti...';
+  labelEl.className = 'cat-trigger-placeholder';
+  ptsEl.classList.add('hidden');
+  return;
+ }
+
+ const act = getActivityById(selectedCategory);
+ btn.classList.add('has-value');
+ iconEl.textContent = act ? act.icon : '⭐';
+ labelEl.textContent = selectedCategory;
+ labelEl.className = 'cat-trigger-text';
+ const basePts = act ? act.points : 10;
+ ptsEl.textContent = typeVal === 'catatan'
+  ? `-${getAutoPoints(selectedCategory, 'catatan', false)}`
+  : `+${basePts}`;
+ ptsEl.style.background = typeVal === 'catatan' ? '#c93b3b' : 'var(--purple)';
+ ptsEl.classList.remove('hidden');
+}
+
+$('catTriggerBtn').addEventListener('click', () => {
+ setCatPanelOpen(!catPanelOpen);
+});
+
 // Kira berapa kali kategori tertentu sudah direkod pada tarikh pilihan (lalai hari ini)
 function getDailyDoneCount(catTitle, targetDateStr){
  const dateKey = targetDateStr || todayMY();
@@ -364,6 +439,7 @@ function getAutoPoints(catTitle, type, hasNoteBonus){
 }
 
 function recalculatePoints(){
+ updateCatTriggerDisplay();
  if(!selectedCategory){
   $('points').value = '';
   $('bonusTag').textContent = '';
@@ -418,8 +494,8 @@ function renderCategoryCards(){
   const pick = () => {
    selectedCategory = card.dataset.cat;
    $('category').value = selectedCategory;
-   renderCategoryCards();
    recalculatePoints();
+   setCatPanelOpen(false);
   };
   card.addEventListener('click', pick);
   card.addEventListener('keydown', e => {
@@ -609,7 +685,7 @@ async function loadSheets(){
   entries = Array.isArray(data) ? data : [];
   setStatus("GOOGLE SHEETS AKTIF · SYNC", true);
   populateMonthDropdown();
-  renderCategoryCards();
+  if(catPanelOpen) renderCategoryCards();
   render();
  } catch (err) {
   setStatus("RALAT SAMBUNGAN", false);
@@ -622,7 +698,6 @@ function show(tab){
  if(tab === 'add'){
   if(!$('date').value) $('date').value = todayMY();
   $('time').value = nowTimeMY();
-  renderCategoryCards();
  }
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
@@ -717,13 +792,15 @@ function resetFormState(){
  noteOpen = false;
  $('noteWrap').classList.add('hidden');
  $('toggleNoteBtn').textContent = '+ Tambah catatan (Pilihan), Bonus 5pt';
- renderCategoryCards();
+ setCatPanelOpen(false);
+ updateCatTriggerDisplay();
 }
 
 $('entryForm').addEventListener('submit', async e => {
  e.preventDefault();
  if(!selectedCategory){
-  alert('Sila pilih satu kad aktiviti terlebih dahulu.');
+  setCatPanelOpen(true);
+  alert('Sila pilih satu kategori aktiviti terlebih dahulu.');
   return;
  }
  const btn = $('submitBtn');
@@ -766,7 +843,7 @@ $('clear').addEventListener('click', async () => {
 
 $('date').value = todayMY();
 $('time').value = nowTimeMY();
-renderCategoryCards();
+updateCatTriggerDisplay();
 populateMonthDropdown();
 loadSheets();
 setInterval(loadSheets, 10000);
