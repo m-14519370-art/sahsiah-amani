@@ -72,7 +72,12 @@ h3{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #cfc7e8;border-radius
 .cat-card{border:1.5px solid #e8e3f7;border-radius:15px;padding:12px 13px;background:#fff;cursor:pointer;display:flex;align-items:flex-start;gap:11px;transition:all .16s ease;text-align:left;position:relative}
 .cat-card:hover{border-color:#b6a4ea;background:#faf8ff}
 .cat-card.selected{border:2px solid var(--purple);background:var(--pale);box-shadow:0 4px 14px rgba(101,70,199,.15)}
-.cat-card.limit-done{background:#faf9fd;opacity:.88}
+
+/* Kad yang sudah capai kuota harian (1/1 atau 2/2): turun ke bawah, malap & blur */
+.cat-card.limit-done{background:#f5f3fa;border-color:#e6e1f2;opacity:.48;filter:grayscale(.45) blur(.55px);pointer-events:none;user-select:none;order:99}
+.cat-card.limit-done:hover{border-color:#e6e1f2;background:#f5f3fa}
+.cat-done-tag{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;color:#6546c7;background:#ece6ff;padding:2px 8px;border-radius:6px}
+
 .cat-emoji{width:40px;height:40px;border-radius:12px;background:var(--pale);display:grid;place-items:center;font-size:21px;flex-shrink:0;margin-top:1px}
 .cat-card.selected .cat-emoji{background:#fff}
 .cat-body{flex:1;min-width:0}
@@ -459,15 +464,36 @@ function renderCategoryCards(){
   return;
  }
 
- $('categoryCards').innerHTML = filtered.map(act => {
-  const isSelected = selectedCategory === act.title;
+ // Susun kad: yang belum capai kuota (0/1, 0/2, 1/2) kekal di atas; yang sudah penuh (1/1 atau 2/2) turun ke bawah
+ const enriched = filtered.map((act, idx) => {
   const doneToday = getDailyDoneCount(act.title, selectedDate);
-  const isFull = doneToday >= act.dailyLimit;
+  const isFull = typeVal === 'positif' && doneToday >= act.dailyLimit;
+  return { act, idx, doneToday, isFull };
+ }).sort((a, b) => {
+  if(a.isFull !== b.isFull) return a.isFull ? 1 : -1;
+  return a.idx - b.idx;
+ });
+
+ // Jika kategori sedang dipilih sudah penuh kuota pada tarikh tersebut, kosongkan pilihan
+ if(selectedCategory && typeVal === 'positif'){
+  const curObj = enriched.find(x => x.act.title === selectedCategory);
+  if(curObj && curObj.isFull){
+   selectedCategory = '';
+   $('category').value = '';
+   $('points').value = '';
+   $('bonusTag').textContent = '';
+   updateCatTriggerDisplay();
+  }
+ }
+
+ $('categoryCards').innerHTML = enriched.map(({ act, doneToday, isFull }) => {
+  const isSelected = !isFull && selectedCategory === act.title;
   const dispPts = typeVal === 'catatan' ? `-${getAutoPoints(act.title, 'catatan', false)}` : `+${act.points}`;
   const badgeClass = typeVal === 'catatan' ? 'cat-pts-badge catatan-mode' : 'cat-pts-badge';
-  const quotaClass = isFull ? 'cat-quota-badge full' : 'cat-quota-badge';
+  const quotaClass = doneToday >= act.dailyLimit ? 'cat-quota-badge full' : 'cat-quota-badge';
+  const doneLabel = isFull ? '<span class="cat-done-tag">✓ Selesai hari ini</span>' : '';
 
-  return `<div class="cat-card ${isSelected ? 'selected' : ''} ${isFull ? 'limit-done' : ''}" data-cat="${esc(act.title)}" role="button" tabindex="0">
+  return `<div class="cat-card ${isSelected ? 'selected' : ''} ${isFull ? 'limit-done' : ''}" data-cat="${esc(act.title)}" data-full="${isFull ? '1' : '0'}" role="button" tabindex="${isFull ? '-1' : '0'}" aria-disabled="${isFull ? 'true' : 'false'}">
    <div class="cat-emoji">${act.icon}</div>
    <div class="cat-body">
     <div class="cat-top">
@@ -478,11 +504,13 @@ function renderCategoryCards(){
      </div>
     </div>
     <p class="cat-desc">${esc(act.desc)}</p>
+    ${doneLabel}
    </div>
   </div>`;
  }).join('');
 
  document.querySelectorAll('.cat-card').forEach(card => {
+  if(card.dataset.full === '1') return;
   const pick = () => {
    selectedCategory = card.dataset.cat;
    $('category').value = selectedCategory;
@@ -500,7 +528,10 @@ function renderCategoryCards(){
 }
 
 $('catSearch').addEventListener('input', renderCategoryCards);
-$('date').addEventListener('change', renderCategoryCards);
+$('date').addEventListener('change', () => {
+ renderCategoryCards();
+ recalculatePoints();
+});
 $('type').addEventListener('change', () => {
  renderCategoryCards();
  recalculatePoints();
@@ -663,7 +694,7 @@ async function loadSheets(){
   entries = Array.isArray(data) ? data : [];
   setStatus("GOOGLE SHEETS AKTIF · SYNC", true);
   populateMonthDropdown();
-  if(catPanelOpen) renderCategoryCards();
+  renderCategoryCards();
   render();
  } catch (err) {
   setStatus("RALAT SAMBUNGAN", false);
@@ -676,6 +707,7 @@ function show(tab){
  if(tab === 'add'){
   if(!$('date').value) $('date').value = todayMY();
   $('time').value = nowTimeMY();
+  renderCategoryCards();
  }
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
